@@ -1,65 +1,124 @@
 import { Helmet } from 'react-helmet-async';
+import { motion } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Check, MapPin, Phone } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { BUSINESS, PRODUCTS } from '../config/business';
+import { PRODUCT_IMAGES } from '../config/productImages';
 import Hero from '../components/Hero';
 import CategorySection from '../components/CategorySection';
 import FeaturedProducts from '../components/FeaturedProducts';
 import ComboSection from '../components/ComboSection';
 import ServicesSection from '../components/ServicesSection';
 import WhyChooseUs from '../components/WhyChooseUs';
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { Sun, Home, Building2, Store } from 'lucide-react';
-import { BUSINESS } from '../config/business';
 
-const SOLUTIONS = [
-  { icon: Home, title: 'Residential Backup', desc: 'Keep your home powered during outages with reliable inverter and battery solutions.', color: 'from-blue-500 to-blue-700' },
-  { icon: Building2, title: 'Commercial Backup', desc: 'Uninterrupted power for offices, factories and commercial establishments.', color: 'from-green-500 to-green-700' },
-  { icon: Store, title: 'Shop & Office', desc: 'Compact and efficient power backup for shops, clinics and small offices.', color: 'from-purple-500 to-purple-700' },
-  { icon: Sun, title: 'Solar Solutions', desc: 'Reduce electricity bills with solar panels, inverters and battery systems.', color: 'from-yellow-500 to-orange-600' },
+const GALLERY_PREVIEW = [
+  { title: 'Home inverter', image: PRODUCTS.inverters[0].image, alt: PRODUCTS.inverters[0].name },
+  { title: 'Tubular battery', image: PRODUCTS.batteries[0].image, alt: PRODUCTS.batteries[0].name },
+  { title: 'Solar inverter', image: PRODUCTS.solarInverters[0].image, alt: PRODUCTS.solarInverters[0].name },
+  { title: 'Solar panels', image: PRODUCT_IMAGES.solarRooftops, alt: 'Homes with rooftop solar panels' },
 ];
+
+function AboutPreview() {
+  return (
+    <section className="section-space about-preview">
+      <div className="site-container about-preview-grid">
+        <motion.div className="about-preview-copy" initial={{ opacity: 0, x: -18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+          <span className="eyebrow">Powering everyday life</span>
+          <h2 className="section-title">Your local partner for <span className="gradient-text">Luminous power solutions.</span></h2>
+          <p>At {BUSINESS.name}, we help homes and businesses explore inverter, battery and solar products, with sales and service support from one team.</p>
+          <ul className="about-check-list">
+            <li><Check size={16} /> Product guidance for your requirements</li>
+            <li><Check size={16} /> Inverter, battery and solar options</li>
+            <li><Check size={16} /> Service and installation enquiries</li>
+          </ul>
+          <Link to="/about" className="text-link">Get to know us <ArrowRight size={16} /></Link>
+        </motion.div>
+        <motion.div className="about-preview-image" initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}>
+          <img src={PRODUCT_IMAGES.solarRooftops} alt="Rooftop solar installations in a residential neighborhood" loading="lazy" />
+          <div className="about-image-note"><MapPin size={16} /> <span>Local sales and service support</span></div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function SolarPreview() {
+  return (
+    <section className="solar-preview" id="solar-solutions">
+      <div className="site-container solar-preview-grid">
+        <motion.div className="solar-preview-image" initial={{ opacity: 0, x: -18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+          <img src={PRODUCT_IMAGES.solarRooftops} alt="Residential rooftop solar panels" loading="lazy" />
+          <span className="solar-image-label">Make room for solar</span>
+        </motion.div>
+        <motion.div className="solar-preview-copy" initial={{ opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+          <span className="eyebrow">Solar, thoughtfully planned</span>
+          <h2 className="section-title">Bring sunshine into your <span className="gradient-text">power plan.</span></h2>
+          <p>Explore panels, solar inverters and batteries, then talk with our team about a system that fits your property and energy goals.</p>
+          <div className="solar-preview-products">
+            <img src={PRODUCTS.solarPanels[0].image} alt={PRODUCTS.solarPanels[0].name} loading="lazy" />
+            <img src={PRODUCTS.solarInverters[0].image} alt={PRODUCTS.solarInverters[0].name} loading="lazy" />
+            <img src={PRODUCTS.solarBatteries[0].image} alt={PRODUCTS.solarBatteries[0].name} loading="lazy" />
+          </div>
+          <Link to="/products/solar-panels" className="button button-primary">Explore solar products <ArrowRight size={17} /></Link>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function GalleryPreview() {
+  return (
+    <section className="section-space gallery-preview">
+      <div className="site-container">
+        <div className="gallery-preview-heading">
+          <div><span className="eyebrow">Product gallery</span><h2 className="section-title">A closer look at <span className="gradient-text">the range.</span></h2></div>
+          <Link to="/gallery" className="text-link">View gallery <ArrowUpRight size={16} /></Link>
+        </div>
+        <div className="gallery-preview-grid">
+          {GALLERY_PREVIEW.map((item, index) => (
+            <motion.div key={item.title} className={`gallery-preview-item gallery-preview-item-${index + 1}`} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.07 }}>
+              <img src={item.image} alt={item.alt} loading="lazy" />
+              <span>{item.title}</span>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ContactCallout() {
+  return (
+    <section className="contact-callout">
+      <div className="site-container contact-callout-inner">
+        <div><span className="eyebrow">Let’s find your solution</span><h2>Need help choosing a system?</h2><p>Tell us what you need and we’ll help you take the next step.</p></div>
+        <div className="contact-callout-actions">
+          <Link to="/contact" className="button button-white">Request a Quote <ArrowUpRight size={16} /></Link>
+          <a href={`tel:${BUSINESS.phone}`} className="callout-phone"><Phone size={16} /> {BUSINESS.phone}</a>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function HomePage() {
   return (
     <>
       <Helmet>
-        <title>{BUSINESS.name} | Inverter, Battery & Solar Solutions</title>
-        <meta name="description" content="Authorized Luminous dealer for inverters, batteries, solar inverters and solar panels. Professional installation and repair services." />
+        <title>{BUSINESS.name} | Inverter, Battery &amp; Solar Solutions</title>
+        <meta name="description" content="Explore Luminous inverters, batteries and solar solutions, with sales and service support for your home and business." />
       </Helmet>
 
       <Hero />
       <CategorySection />
       <FeaturedProducts />
-
-      {/* Solutions Section */}
-      <section className="py-20" style={{ background: 'linear-gradient(135deg, #102343 0%, #17479E 100%)' }}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
-            <span className="text-[#80BC41] font-semibold text-sm uppercase tracking-wider">Power Solutions</span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Solutions for Every Need</h2>
-            <p className="text-white/70 max-w-xl mx-auto">From homes to commercial spaces — we have the right power backup and solar solution for you.</p>
-          </motion.div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-            {SOLUTIONS.map((s, i) => (
-              <motion.div key={s.title} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                whileHover={{ y: -6 }} className="glass rounded-2xl p-6 text-center">
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${s.color} flex items-center justify-center mx-auto mb-4`}>
-                  <s.icon className="w-7 h-7 text-white" />
-                </div>
-                <h3 className="font-bold text-white mb-2">{s.title}</h3>
-                <p className="text-white/70 text-sm leading-relaxed">{s.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-          <div className="text-center">
-            <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-semibold bg-[#80BC41] text-white hover:bg-[#6aa832] transition-all shadow-lg">
-              Request Expert Consultation
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <ComboSection />
+      <AboutPreview />
       <ServicesSection />
+      <SolarPreview />
       <WhyChooseUs />
+      <GalleryPreview />
+      <ContactCallout />
     </>
   );
 }

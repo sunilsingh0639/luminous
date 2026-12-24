@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Search, SlidersHorizontal } from 'lucide-react';
@@ -12,6 +12,7 @@ const ALL_PRODUCTS = [
   ...PRODUCTS.solarInverters,
   ...PRODUCTS.solarBatteries,
   ...PRODUCTS.solarPanels,
+  ...PRODUCTS.combos,
 ];
 
 const TYPE_MAP = {
@@ -26,7 +27,9 @@ const TYPE_MAP = {
 export default function ProductsPage() {
   const { category } = useParams();
   const [search, setSearch] = useState('');
-  const [activeType, setActiveType] = useState(category || 'all');
+  const [typeState, setTypeState] = useState(() => ({ category, value: category || 'all' }));
+  const activeType = typeState.category === category ? typeState.value : category || 'all';
+  const setActiveType = (value) => setTypeState({ category, value });
 
   const products = useMemo(() => {
     let list = activeType === 'all' ? ALL_PRODUCTS : (TYPE_MAP[activeType] || ALL_PRODUCTS);
@@ -40,16 +43,16 @@ export default function ProductsPage() {
     <>
       <Helmet>
         <title>{catLabel} | {BUSINESS.name}</title>
-        <meta name="description" content={`Browse ${catLabel} from Luminous. Genuine products with warranty.`} />
+        <meta name="description" content={`Browse ${catLabel} from Luminous and ask us to confirm current availability, prices and manufacturer warranty.`} />
       </Helmet>
 
       {/* Hero */}
-      <div className="pt-20" style={{ background: 'linear-gradient(135deg, #102343, #17479E)' }}>
+      <div className="page-banner" style={{ background: 'linear-gradient(135deg, #102343, #17479E)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-3xl sm:text-4xl font-extrabold text-white mb-3">
             {catLabel}
           </motion.h1>
-          <p className="text-white/70">Genuine Luminous products with manufacturer warranty</p>
+          <p className="text-white/70">Explore Luminous products and ask us to confirm current availability, prices and warranty.</p>
         </div>
       </div>
 

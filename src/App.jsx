@@ -81,12 +81,13 @@ function AppContent() {
 }
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 2200);
+    if (!loading) return undefined;
+    const t = setTimeout(() => setLoading(false), 650);
     return () => clearTimeout(t);
-  }, []);
+  }, [loading]);
 
   return (
     <HelmetProvider>

@@ -2,10 +2,16 @@ import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { BUSINESS, SERVICES } from '../config/business';
-import { MessageCircle, CheckCircle, Loader2 } from 'lucide-react';
-import { Zap, Battery, Settings, RefreshCw, Wrench, Sun, Shield, Home } from 'lucide-react';
+import { PRODUCTS } from '../config/business';
+import { PRODUCT_IMAGES } from '../config/productImages';
+import { MessageCircle, Loader2 } from 'lucide-react';
 
-const ICONS = { Zap, Battery, Settings, RefreshCw, Wrench, Sun, Shield, Home };
+const SERVICE_GROUPS = [
+  { title: 'Product sales', ids: ['svc-1', 'svc-2'], image: PRODUCTS.inverters[0].image, alt: PRODUCTS.inverters[0].name },
+  { title: 'Installation', ids: ['svc-3', 'svc-6'], image: PRODUCT_IMAGES.solarRooftops, alt: 'Residential rooftops with installed solar panels' },
+  { title: 'Repair & maintenance', ids: ['svc-5', 'svc-7'], image: PRODUCTS.solarInverters[0].image, alt: PRODUCTS.solarInverters[0].name },
+  { title: 'Replacement & doorstep support', ids: ['svc-4', 'svc-8'], image: PRODUCTS.batteries[0].image, alt: PRODUCTS.batteries[0].name },
+];
 
 export default function ServicesPage() {
   const [form, setForm] = useState({ name: '', mobile: '', email: '', serviceType: '', productType: '', address: '', date: '', problem: '' });
@@ -31,28 +37,33 @@ export default function ServicesPage() {
         <meta name="description" content="Professional inverter installation, battery replacement, repair and solar services." />
       </Helmet>
 
-      <div className="pt-20">
-        <div style={{ background: 'linear-gradient(135deg, #102343, #17479E)' }} className="py-20">
+      <div>
+        <div style={{ background: 'linear-gradient(135deg, #102343, #17479E)' }} className="page-banner">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-extrabold text-white mb-4">Our Services</motion.h1>
-            <p className="text-white/70 text-lg">Professional installation, repair and maintenance by certified technicians.</p>
+            <p className="text-white/70 text-lg">Product sales, installation enquiries and ongoing service support.</p>
           </div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          {/* Services grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
-            {SERVICES.map((svc, i) => {
-              const Icon = ICONS[svc.icon] || Zap;
+          <div className="service-page-grid">
+            {SERVICE_GROUPS.map((group, i) => {
+              const services = SERVICES.filter((service) => group.ids.includes(service.id));
               return (
-                <motion.div key={svc.id} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
-                  whileHover={{ y: -6 }} className="bg-white rounded-2xl p-5 card-shadow group">
-                  <div className="w-12 h-12 rounded-xl mb-4 flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #17479E, #006B43)' }}>
-                    <Icon className="w-6 h-6 text-white" />
+                <motion.article key={group.title} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }} className="service-page-card">
+                  <div className="service-page-image">
+                    <img src={group.image} alt={group.alt} loading="lazy" />
                   </div>
-                  <h3 className="font-bold text-[#102343] mb-2">{svc.title}</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">{svc.description}</p>
-                </motion.div>
+                  <div className="service-page-card-copy">
+                    <span className="eyebrow">{group.title}</span>
+                    {services.map((service) => (
+                      <div className="service-page-item" key={service.id}>
+                        <h3>{service.title}</h3>
+                        <p>{service.description}</p>
+                      </div>
+                    ))}
+                  </div>
+                </motion.article>
               );
             })}
           </div>

@@ -1,6 +1,12 @@
 import { Link } from 'react-router-dom';
-import { Zap, Phone, Mail, MapPin, Clock } from 'lucide-react';
-import { BUSINESS, CATEGORIES, SERVICES } from '../config/business';
+import { Zap, Phone, Mail, MapPin, Clock, Share2 } from 'lucide-react';
+import { BUSINESS, CATEGORIES } from '../config/business';
+
+const SOCIAL_LINKS = [
+  { label: 'Facebook', url: BUSINESS.social.facebook, icon: Share2 },
+  { label: 'Instagram', url: BUSINESS.social.instagram, icon: Share2 },
+  { label: 'YouTube', url: BUSINESS.social.youtube, icon: Share2 },
+].filter(({ url }) => new URL(url).pathname !== '/');
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -33,15 +39,10 @@ export default function Footer() {
             </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-4">{BUSINESS.tagline}. Providing reliable power backup and solar energy solutions.</p>
             <div className="flex gap-3">
-              {[
-                { label: 'FB', url: BUSINESS.social.facebook },
-                { label: 'IG', url: BUSINESS.social.instagram },
-                { label: 'YT', url: BUSINESS.social.youtube },
-                { label: 'TW', url: BUSINESS.social.twitter },
-              ].map(({ label, url }, i) => (
-                <a key={i} href={url} target="_blank" rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-[#17479E] transition-colors text-xs font-bold">
-                  {label}
+              {SOCIAL_LINKS.map(({ label, url, icon: Icon }) => (
+                <a key={label} href={url} target="_blank" rel="noopener noreferrer" aria-label={label}
+                  className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-[#17479E] transition-colors">
+                  <Icon className="w-4 h-4" />
                 </a>
               ))}
             </div>
@@ -51,7 +52,7 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold text-[#80BC41] mb-4 uppercase text-xs tracking-wider">Quick Links</h3>
             <ul className="space-y-2">
-              {[['Home', '/'], ['About Us', '/about'], ['Services', '/services'], ['Gallery', '/gallery'], ['Contact Us', '/contact']].map(([label, path]) => (
+              {[['Home', '/'], ['About Us', '/about'], ['Products', '/products'], ['Services', '/services'], ['Gallery', '/gallery'], ['Contact Us', '/contact']].map(([label, path]) => (
                 <li key={path}>
                   <Link to={path} className="text-gray-400 hover:text-white text-sm transition-colors hover:translate-x-1 inline-block">
                     {label}
@@ -106,10 +107,7 @@ export default function Footer() {
 
         <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-gray-500">
           <p>© {year} {BUSINESS.name}. All rights reserved.</p>
-          <div className="flex gap-4">
-            <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-white transition-colors">Terms & Conditions</Link>
-          </div>
+          <Link to="/contact" className="hover:text-white transition-colors">Contact us</Link>
         </div>
       </div>
     </footer>

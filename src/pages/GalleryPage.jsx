@@ -2,18 +2,16 @@ import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ZoomIn } from 'lucide-react';
-import { BUSINESS } from '../config/business';
+import { BUSINESS, PRODUCTS } from '../config/business';
+import { PRODUCT_IMAGES } from '../config/productImages';
 
 const GALLERY_ITEMS = [
-  { id: 1, category: 'inverters', title: 'Luminous Zelio Inverter', src: 'https://www.luminousindia.com/media/catalog/product/z/e/zelio_1100_1.png' },
-  { id: 2, category: 'batteries', title: 'Luminous RC Battery', src: 'https://www.luminousindia.com/media/catalog/product/r/c/rc18000_1.png' },
-  { id: 3, category: 'solar', title: 'Solar Inverter NXG', src: 'https://www.luminousindia.com/media/catalog/product/n/x/nxg_1800_1.png' },
-  { id: 4, category: 'solar', title: 'Solar Panel 330W', src: 'https://www.luminousindia.com/media/catalog/product/s/o/solar_panel_330w.png' },
-  { id: 5, category: 'batteries', title: 'IT Tubular Battery', src: 'https://www.luminousindia.com/media/catalog/product/i/l/iltt18048_1.png' },
-  { id: 6, category: 'solar', title: 'Solar Battery LPTT', src: 'https://www.luminousindia.com/media/catalog/product/l/p/lptt12150h_1.png' },
-  { id: 7, category: 'inverters', title: 'Luminous Cruze Inverter', src: 'https://www.luminousindia.com/media/catalog/product/c/r/cruze_2kva_1.png' },
-  { id: 8, category: 'inverters', title: 'Luminous Zelio+ 1700', src: 'https://www.luminousindia.com/media/catalog/product/z/e/zelio_1700_1.png' },
-  { id: 9, category: 'batteries', title: 'RC 25000 Battery', src: 'https://www.luminousindia.com/media/catalog/product/r/c/rc25000_1.png' },
+  { id: 'inv-1', category: 'inverters', title: PRODUCTS.inverters[0].name, src: PRODUCTS.inverters[0].image },
+  { id: 'bat-1', category: 'batteries', title: PRODUCTS.batteries[0].name, src: PRODUCTS.batteries[0].image },
+  { id: 'sol-inv-1', category: 'solar', title: PRODUCTS.solarInverters[0].name, src: PRODUCTS.solarInverters[0].image },
+  { id: 'panel-1', category: 'solar', title: PRODUCTS.solarPanels[0].name, src: PRODUCTS.solarPanels[0].image },
+  { id: 'sol-bat-1', category: 'batteries', title: PRODUCTS.solarBatteries[0].name, src: PRODUCTS.solarBatteries[0].image },
+  { id: 'solar-rooftops', category: 'solar', title: 'Residential rooftop solar panels', src: PRODUCT_IMAGES.solarRooftops },
 ];
 
 const FILTERS = [
@@ -36,8 +34,8 @@ export default function GalleryPage() {
         <meta name="description" content="View our product gallery — inverters, batteries, solar panels and installations." />
       </Helmet>
 
-      <div className="pt-20">
-        <div style={{ background: 'linear-gradient(135deg, #102343, #17479E)' }} className="py-20">
+      <div>
+        <div style={{ background: 'linear-gradient(135deg, #102343, #17479E)' }} className="page-banner">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-extrabold text-white mb-4">Gallery</motion.h1>
             <p className="text-white/70 text-lg">Explore our product range and installations.</p>
@@ -63,8 +61,7 @@ export default function GalleryPage() {
                 <motion.div key={item.id} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ delay: i * 0.05 }} className="group relative bg-white rounded-2xl overflow-hidden card-shadow cursor-pointer aspect-square"
                   onClick={() => setLightbox(item)}>
-                  <img src={item.src} alt={item.title} className="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-110" loading="lazy"
-                    onError={(e) => { e.target.src = ''; e.target.parentElement.style.background = 'linear-gradient(135deg, #17479E20, #006B4320)'; }} />
+                  <img src={item.src} alt={item.title} className="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-110" loading="lazy" />
                   <div className="absolute inset-0 bg-[#102343]/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <ZoomIn className="w-8 h-8 text-white" />
                   </div>

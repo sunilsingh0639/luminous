@@ -2,8 +2,9 @@ import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { PRODUCTS, BUSINESS } from '../config/business';
-import { MessageCircle, Phone, CheckCircle, ArrowLeft, Share2 } from 'lucide-react';
+import { MessageCircle, Phone, CheckCircle, ArrowLeft } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
+import ProductVisual from '../components/ProductVisual';
 
 const ALL = [...PRODUCTS.inverters, ...PRODUCTS.batteries, ...PRODUCTS.solarInverters, ...PRODUCTS.solarBatteries, ...PRODUCTS.solarPanels, ...PRODUCTS.combos];
 
@@ -12,7 +13,7 @@ export default function ProductDetailPage() {
   const product = ALL.find(p => p.id === id);
 
   if (!product) return (
-    <div className="min-h-screen flex items-center justify-center pt-20">
+    <div className="min-h-screen flex items-center justify-center">
       <div className="text-center">
         <p className="text-2xl font-bold text-[#102343] mb-4">Product not found</p>
         <Link to="/products" className="text-[#17479E] hover:underline">← Back to Products</Link>
@@ -31,7 +32,7 @@ export default function ProductDetailPage() {
         <meta name="description" content={product.description} />
       </Helmet>
 
-      <div className="pt-20 min-h-screen bg-[#F4F7FA]">
+      <div className="min-h-screen bg-[#F4F7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <Link to="/products" className="inline-flex items-center gap-2 text-[#17479E] mb-6 hover:gap-3 transition-all">
             <ArrowLeft className="w-4 h-4" /> Back to Products
@@ -39,14 +40,8 @@ export default function ProductDetailPage() {
 
           <div className="grid lg:grid-cols-2 gap-10 mb-16">
             {/* Image */}
-            <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} className="bg-white rounded-2xl p-8 card-shadow flex items-center justify-center min-h-72">
-              {product.image ? (
-                <img src={product.image} alt={product.name} className="max-h-72 w-full object-contain"
-                  onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex'; }} />
-              ) : null}
-              <div className={`${product.image ? 'hidden' : 'flex'} items-center justify-center w-full h-72`}>
-                <div className="text-8xl">⚡</div>
-              </div>
+            <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} className="product-detail-visual">
+              <ProductVisual product={product} />
             </motion.div>
 
             {/* Details */}

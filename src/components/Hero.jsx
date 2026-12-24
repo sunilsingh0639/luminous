@@ -1,201 +1,133 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { gsap } from 'gsap';
-import { ArrowRight, Zap, Sun, Battery } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowDown, ArrowRight, Check, ChevronLeft, ChevronRight, Sun, Zap } from 'lucide-react';
+import { PRODUCT_IMAGES } from '../config/productImages';
 
-const PARTICLES = Array.from({ length: 20 }, (_, i) => ({
-  id: i,
-  left: `${Math.random() * 100}%`,
-  delay: Math.random() * 8,
-  duration: 6 + Math.random() * 6,
-  size: 2 + Math.random() * 4,
-}));
+const SLIDES = [
+  {
+    label: 'Home power backup',
+    detail: 'Inverter + battery',
+    image: PRODUCT_IMAGES.zelio1100,
+    alt: 'Luminous Zelio+ 1100 home inverter',
+    companion: PRODUCT_IMAGES.redCharge18000,
+    companionAlt: 'Luminous Red Charge RC 18000 battery',
+    accent: 'blue',
+  },
+  {
+    label: 'Solar energy',
+    detail: 'Solar inverter + panel',
+    image: PRODUCT_IMAGES.nxg1150e,
+    alt: 'Luminous Solar Inverter NXG 1150e',
+    companion: PRODUCT_IMAGES.solarPanel615,
+    companionAlt: 'Luminous LUM 615TG132 solar panel',
+    accent: 'green',
+  },
+  {
+    label: 'Long-lasting backup',
+    detail: 'Batteries for your needs',
+    image: PRODUCT_IMAGES.redCharge18000,
+    alt: 'Luminous Red Charge RC 18000 tall tubular battery',
+    companion: PRODUCT_IMAGES.solarBatteryLptt12150l,
+    companionAlt: 'Luminous solar battery LPTT 12150L',
+    accent: 'navy',
+  },
+];
 
 export default function Hero() {
-  const lightningRef = useRef(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const reduceMotion = useReducedMotion();
+  const slide = SLIDES[activeSlide];
 
   useEffect(() => {
-    if (!lightningRef.current) return;
-    const tl = gsap.timeline({ repeat: -1, repeatDelay: 3 });
-    tl.to(lightningRef.current, { opacity: 1, duration: 0.1 })
-      .to(lightningRef.current, { opacity: 0, duration: 0.1 })
-      .to(lightningRef.current, { opacity: 0.8, duration: 0.1 })
-      .to(lightningRef.current, { opacity: 0, duration: 0.2 });
-    return () => tl.kill();
-  }, []);
+    if (reduceMotion) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % SLIDES.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [reduceMotion]);
 
-  const textVariants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: (i) => ({ opacity: 1, y: 0, transition: { delay: i * 0.15, duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] } }),
+  const moveSlide = (direction) => {
+    setActiveSlide((current) => (current + direction + SLIDES.length) % SLIDES.length);
   };
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden" style={{ background: 'linear-gradient(135deg, #102343 0%, #17479E 50%, #006B43 100%)' }}>
-      {/* Animated particles */}
-      {PARTICLES.map((p) => (
-        <div
-          key={p.id}
-          className="absolute rounded-full bg-[#80BC41] opacity-60 pointer-events-none"
-          style={{
-            left: p.left,
-            bottom: '-10px',
-            width: p.size,
-            height: p.size,
-            animation: `particle-float ${p.duration}s ${p.delay}s linear infinite`,
-          }}
-        />
-      ))}
+    <section className={`hero-section hero-accent-${slide.accent}`}>
+      <div className="hero-orb hero-orb-one" aria-hidden="true" />
+      <div className="hero-orb hero-orb-two" aria-hidden="true" />
+      <div className="hero-grid-pattern" aria-hidden="true" />
 
-      {/* Background shapes */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          className="absolute -top-32 -right-32 w-96 h-96 rounded-full opacity-10"
-          style={{ background: 'radial-gradient(circle, #80BC41, transparent)' }}
-          animate={{ scale: [1, 1.2, 1], rotate: [0, 180, 360] }}
-          transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-        />
-        <motion.div
-          className="absolute -bottom-32 -left-32 w-80 h-80 rounded-full opacity-10"
-          style={{ background: 'radial-gradient(circle, #17479E, transparent)' }}
-          animate={{ scale: [1.2, 1, 1.2] }}
-          transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        {/* Energy wave lines */}
-        <svg className="absolute inset-0 w-full h-full opacity-10" preserveAspectRatio="none">
-          <motion.path
-            d="M0,200 Q200,100 400,200 T800,200 T1200,200 T1600,200"
-            stroke="#80BC41" strokeWidth="2" fill="none"
-            initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
-            transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
-          />
-          <motion.path
-            d="M0,300 Q200,200 400,300 T800,300 T1200,300 T1600,300"
-            stroke="#17479E" strokeWidth="2" fill="none"
-            initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
-            transition={{ duration: 4, repeat: Infinity, ease: 'linear', delay: 1 }}
-          />
-        </svg>
-      </div>
-
-      {/* Lightning flash overlay */}
-      <div ref={lightningRef} className="absolute inset-0 bg-white opacity-0 pointer-events-none" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 grid lg:grid-cols-2 gap-12 items-center">
-        {/* Left: Text */}
-        <div>
-          <motion.div custom={0} variants={textVariants} initial="hidden" animate="visible"
-            className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6"
-          >
-            <Zap className="w-4 h-4 text-[#80BC41]" />
-            <span className="text-white text-sm font-medium">Authorized Luminous Dealer & Service Center</span>
+      <div className="site-container hero-layout">
+        <div className="hero-copy">
+          <motion.div className="hero-kicker" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
+            <span className="kicker-icon"><Zap size={14} fill="currentColor" /></span>
+            SMART ENERGY SOLUTIONS
           </motion.div>
-
-          <motion.h1 custom={1} variants={textVariants} initial="hidden" animate="visible"
-            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-4"
-          >
-            Power Your Home.{' '}
-            <span className="text-[#80BC41]">Power Your Future.</span>
+          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.58, delay: 0.08 }}>
+            Uninterrupted Power.<br />
+            <span className="hero-highlight">Unlimited Possibilities.</span>
           </motion.h1>
-
-          <motion.p custom={2} variants={textVariants} initial="hidden" animate="visible"
-            className="text-white/80 text-lg mb-8 leading-relaxed max-w-lg"
-          >
-            Reliable inverter, battery and solar power solutions for your home, office and business.
+          <motion.p className="hero-description" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.18 }}>
+            Discover Luminous inverters, batteries and solar solutions, with sales and service support for your home and business.
           </motion.p>
-
-          <motion.div custom={3} variants={textVariants} initial="hidden" animate="visible"
-            className="flex flex-wrap gap-3"
-          >
-            <Link to="/products" className="flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white shimmer-btn hover:scale-105 transition-transform shadow-lg">
-              Explore Products <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link to="/services" className="flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white bg-white/10 backdrop-blur-sm border border-white/30 hover:bg-white/20 transition-all">
-              Book a Service
-            </Link>
-            <Link to="/contact" className="flex items-center gap-2 px-6 py-3 rounded-xl font-semibold bg-[#80BC41] text-white hover:bg-[#6aa832] transition-all shadow-lg">
-              Get a Free Quote
-            </Link>
+          <motion.div className="hero-actions" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.26 }}>
+            <Link to="/products" className="button button-primary">Explore Products <ArrowRight size={17} /></Link>
+            <Link to="/services" className="button button-outline">Book a Service <ArrowRight size={17} /></Link>
           </motion.div>
 
-          {/* Stats */}
-          <motion.div custom={4} variants={textVariants} initial="hidden" animate="visible"
-            className="mt-10 grid grid-cols-3 gap-4"
-          >
-            {[['500+', 'Happy Customers'], ['10+', 'Years Experience'], ['24/7', 'Support']].map(([num, label]) => (
-              <div key={label} className="text-center">
-                <div className="text-2xl font-bold text-[#80BC41]">{num}</div>
-                <div className="text-white/70 text-xs">{label}</div>
-              </div>
-            ))}
+          <motion.div className="hero-points" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.42 }}>
+            <span><Check size={15} /> Product guidance</span>
+            <span><Check size={15} /> Sales &amp; service</span>
+            <span><Check size={15} /> Solar solutions</span>
           </motion.div>
+          <a className="hero-scroll-link" href="#product-categories"><ArrowDown size={15} /> Discover solutions</a>
         </div>
 
-        {/* Right: Product showcase */}
-        <div className="relative flex items-center justify-center">
-          {/* Glow */}
-          <div className="absolute inset-0 rounded-full opacity-20 blur-3xl" style={{ background: 'radial-gradient(circle, #80BC41 0%, #17479E 50%, transparent 70%)' }} />
+        <div className="hero-visual">
+          <div className="energy-ring energy-ring-one" aria-hidden="true" />
+          <div className="energy-ring energy-ring-two" aria-hidden="true" />
+          <div className="hero-image-backdrop" aria-hidden="true" />
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={slide.label}
+              className="hero-product-stage"
+              initial={{ opacity: 0, scale: 0.94, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97, y: -8 }}
+              transition={{ duration: 0.45 }}
+            >
+              <img className="hero-main-product" src={slide.image} alt={slide.alt} fetchPriority="high" />
+              <motion.div className="hero-companion-card" animate={reduceMotion ? undefined : { y: [0, -7, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}>
+                <img src={slide.companion} alt={slide.companionAlt} />
+              </motion.div>
+              <div className="hero-solar-stamp"><Sun size={16} /><span>Power for<br /><strong>every day</strong></span></div>
+              <div className="hero-product-tag"><span className="tag-dot" />{slide.label}</div>
+            </motion.div>
+          </AnimatePresence>
 
-          {/* Central product image */}
-          <motion.div
-            className="relative z-10 float-anim"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
-            <div className="w-64 h-64 sm:w-80 sm:h-80 rounded-3xl glass flex items-center justify-center p-6 shadow-2xl">
-              <img
-                src="https://www.luminousindia.com/media/catalog/product/z/e/zelio_1100_1.png"
-                alt="Luminous Inverter"
-                className="w-full h-full object-contain drop-shadow-2xl"
-                onError={(e) => {
-                  e.target.style.display = 'none';
-                  e.target.parentElement.innerHTML = '<div class="flex flex-col items-center gap-3"><div class="text-8xl">⚡</div><p class="text-white font-bold text-lg">Luminous Inverter</p></div>';
-                }}
-              />
+          <div className="hero-slide-controls" aria-label="Product highlights">
+            <span className="slide-count">0{activeSlide + 1}<i>/</i>0{SLIDES.length}</span>
+            <div className="slide-dots">
+              {SLIDES.map((item, index) => (
+                <button
+                  type="button"
+                  key={item.label}
+                  className={`slide-dot ${activeSlide === index ? 'is-active' : ''}`}
+                  aria-label={`Show ${item.label}`}
+                  aria-pressed={activeSlide === index}
+                  onClick={() => setActiveSlide(index)}
+                />
+              ))}
             </div>
-          </motion.div>
-
-          {/* Floating badges */}
-          <motion.div
-            className="absolute top-4 left-4 glass rounded-2xl p-3 float-anim-delay"
-            initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.8 }}
-          >
-            <Battery className="w-6 h-6 text-[#80BC41] mb-1" />
-            <p className="text-white text-xs font-semibold">Long Backup</p>
-          </motion.div>
-
-          <motion.div
-            className="absolute bottom-4 right-4 glass rounded-2xl p-3 float-anim-delay2"
-            initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 1 }}
-          >
-            <Sun className="w-6 h-6 text-yellow-400 mb-1" />
-            <p className="text-white text-xs font-semibold">Solar Ready</p>
-          </motion.div>
-
-          <motion.div
-            className="absolute top-1/2 -right-4 glass rounded-2xl p-3 float-anim"
-            initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 1.2 }}
-          >
-            <Zap className="w-6 h-6 text-[#80BC41] mb-1" />
-            <p className="text-white text-xs font-semibold">Pure Sine Wave</p>
-          </motion.div>
+            <div className="slide-arrows">
+              <button type="button" aria-label="Previous product highlight" onClick={() => moveSlide(-1)}><ChevronLeft size={17} /></button>
+              <button type="button" aria-label="Next product highlight" onClick={() => moveSlide(1)}><ChevronRight size={17} /></button>
+            </div>
+          </div>
+          <div className="hero-proof"><span className="proof-symbol"><Zap size={16} fill="currentColor" /></span><span>{slide.detail}</span></div>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 1.5, repeat: Infinity }}
-      >
-        <div className="w-6 h-10 border-2 border-white/40 rounded-full flex justify-center pt-2">
-          <div className="w-1 h-3 bg-white/60 rounded-full" />
-        </div>
-      </motion.div>
+      <div className="hero-bottom-line" aria-hidden="true" />
     </section>
   );
 }

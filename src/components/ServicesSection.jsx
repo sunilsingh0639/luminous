@@ -1,71 +1,53 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { SERVICES } from '../config/business';
-import { Zap, Battery, Settings, RefreshCw, Wrench, Sun, Shield, Home } from 'lucide-react';
+import { ArrowRight, Battery, Home, RefreshCw, Settings, Shield, Sun, Wrench, Zap } from 'lucide-react';
+import { PRODUCTS, SERVICES } from '../config/business';
+import { PRODUCT_IMAGES } from '../config/productImages';
 
 const ICONS = { Zap, Battery, Settings, RefreshCw, Wrench, Sun, Shield, Home };
 
 export default function ServicesSection() {
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-14"
-        >
-          <span className="text-[#80BC41] font-semibold text-sm uppercase tracking-wider">Our Services</span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#102343] mt-2 mb-4">
-            Professional <span className="gradient-text">Power Services</span>
-          </h2>
-          <p className="text-gray-500 max-w-xl mx-auto">Expert installation, repair and maintenance services for all Luminous products.</p>
-        </motion.div>
+    <section className="section-space service-section" id="sales-and-services">
+      <div className="site-container">
+        <div className="service-intro">
+          <motion.div initial={{ opacity: 0, x: -18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+            <span className="eyebrow">Here when you need us</span>
+            <h2 className="section-title">From choosing a system to keeping it <span className="gradient-text">running smoothly.</span></h2>
+            <p className="section-description">Talk with our team about product selection, installation, service and solar requirements.</p>
+            <Link to="/services" className="button button-primary service-book-button">Book a Service <ArrowRight size={17} /></Link>
+          </motion.div>
+          <motion.div className="service-photo-grid" initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}>
+            <div className="service-rooftop-photo">
+              <img src={PRODUCT_IMAGES.solarRooftops} alt="Rooftops with installed solar panels" loading="lazy" />
+              <span>Solar solutions</span>
+            </div>
+            <div className="service-product-photo">
+              <img src={PRODUCTS.inverters[0].image} alt={PRODUCTS.inverters[0].name} loading="lazy" />
+              <span>Power backup</span>
+            </div>
+          </motion.div>
+        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {SERVICES.map((svc, i) => {
-            const Icon = ICONS[svc.icon] || Zap;
+        <div className="service-list">
+          {SERVICES.map((service, index) => {
+            const Icon = ICONS[service.icon] || Zap;
             return (
               <motion.div
-                key={svc.id}
-                initial={{ opacity: 0, y: 30 }}
+                key={service.id}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                whileHover={{ y: -6 }}
-                className="group bg-white rounded-2xl p-5 card-shadow border border-gray-100 hover:border-[#17479E]/30 transition-all"
+                transition={{ delay: index * 0.035 }}
+                className="service-list-item"
               >
-                <div className="w-12 h-12 rounded-xl mb-4 flex items-center justify-center transition-all duration-300 group-hover:scale-110"
-                  style={{ background: 'linear-gradient(135deg, #17479E20, #006B4320)' }}>
-                  <Icon className="w-6 h-6 text-[#17479E]" />
-                </div>
-                <h3 className="font-bold text-[#102343] mb-2">{svc.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed mb-4">{svc.description}</p>
-                <Link
-                  to="/services"
-                  className="text-[#17479E] text-sm font-semibold hover:text-[#006B43] transition-colors"
-                >
-                  Book Service →
-                </Link>
+                <span className="service-list-icon"><Icon size={18} /></span>
+                <div><h3>{service.title}</h3><p>{service.description}</p></div>
+                <Link to="/services" aria-label={`Book ${service.title}`}><ArrowRight size={17} /></Link>
               </motion.div>
             );
           })}
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mt-10"
-        >
-          <Link
-            to="/services"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-white transition-all hover:scale-105 shadow-lg"
-            style={{ background: 'linear-gradient(135deg, #17479E, #006B43)' }}
-          >
-            View All Services
-          </Link>
-        </motion.div>
       </div>
     </section>
   );

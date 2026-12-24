@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { BUSINESS } from '../config/business';
+import { PRODUCT_IMAGES } from '../config/productImages';
 import { Target, Eye, Heart } from 'lucide-react';
 
 export default function AboutPage() {
@@ -11,14 +12,14 @@ export default function AboutPage() {
         <meta name="description" content={`Learn about ${BUSINESS.name} — your trusted Luminous dealer and service center.`} />
       </Helmet>
 
-      <div className="pt-20">
+      <div>
         {/* Hero */}
-        <div style={{ background: 'linear-gradient(135deg, #102343, #17479E)' }} className="py-20">
+        <div style={{ background: 'linear-gradient(135deg, #102343, #17479E)' }} className="page-banner">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-extrabold text-white mb-4">
               About Us
             </motion.h1>
-            <p className="text-white/70 text-lg max-w-2xl mx-auto">Your trusted partner for reliable power backup and solar energy solutions.</p>
+            <p className="text-white/70 text-lg max-w-2xl mx-auto">A friendly starting point for inverter, battery and solar solutions.</p>
           </div>
         </div>
 
@@ -27,28 +28,22 @@ export default function AboutPage() {
             <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
               <span className="text-[#80BC41] font-semibold text-sm uppercase tracking-wider">Who We Are</span>
               <h2 className="text-3xl font-extrabold text-[#102343] mt-2 mb-4">
-                Powering Homes & Businesses <span className="gradient-text">Since Years</span>
+                Powering Homes &amp; Businesses with <span className="gradient-text">better energy choices.</span>
               </h2>
               <p className="text-gray-600 leading-relaxed mb-4">
-                {BUSINESS.name} is a dedicated dealer and service center for Luminous power products. We specialize in inverters, batteries, solar inverters, solar panels and complete power backup solutions for residential and commercial customers.
+                {BUSINESS.name} is a Luminous power products sales and service business. We help customers explore inverters, batteries, solar products and power backup options for homes and businesses.
               </p>
               <p className="text-gray-600 leading-relaxed mb-4">
-                Our team of certified technicians provides professional installation, repair and maintenance services. We are committed to delivering quality products and exceptional after-sales support.
+                Our team can help with product enquiries, installation needs, repair and maintenance requests, and after-sales support.
               </p>
               <p className="text-gray-600 leading-relaxed">
-                Located at {BUSINESS.address}, we serve customers across the region with genuine Luminous products backed by manufacturer warranty.
+                We’re here to make it easier to compare options, ask questions and plan the right next step for your power needs.
               </p>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-              className="rounded-2xl overflow-hidden card-shadow"
-              style={{ background: 'linear-gradient(135deg, #17479E20, #006B4320)', minHeight: '300px' }}
-            >
-              <div className="p-8 flex flex-col items-center justify-center h-full text-center gap-4">
-                <div className="text-8xl">⚡</div>
-                <h3 className="text-2xl font-bold text-[#102343]">{BUSINESS.name}</h3>
-                <p className="text-[#17479E] font-medium">{BUSINESS.tagline}</p>
-              </div>
+            <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="about-page-image">
+              <img src={PRODUCT_IMAGES.solarRooftops} alt="Residential rooftops with Luminous solar panels" loading="lazy" />
+              <div><h3>{BUSINESS.name}</h3><p>{BUSINESS.tagline}</p></div>
             </motion.div>
           </div>
 

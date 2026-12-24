@@ -28,8 +28,8 @@ export default function ContactPage() {
         <meta name="description" content={`Contact ${BUSINESS.name} for inverter, battery and solar enquiries. Call or WhatsApp us today.`} />
       </Helmet>
 
-      <div className="pt-20">
-        <div style={{ background: 'linear-gradient(135deg, #102343, #17479E)' }} className="py-20">
+      <div>
+        <div style={{ background: 'linear-gradient(135deg, #102343, #17479E)' }} className="page-banner">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-extrabold text-white mb-4">Contact Us</motion.h1>
             <p className="text-white/70 text-lg">Get in touch for product enquiries, service bookings and expert consultation.</p>
