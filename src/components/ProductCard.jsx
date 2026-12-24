@@ -5,8 +5,9 @@ import { BUSINESS } from '../config/business';
 import ProductVisual from './ProductVisual';
 
 export default function ProductCard({ product, index = 0 }) {
-  const waMsg = `Hello, I am interested in ${product.name}${product.model ? ` (Model: ${product.model})` : ''}. Please share availability and latest pricing.`;
+  const waMsg = `Hello Manju Enterprises, I am interested in ${product.name}${product.model ? ` - ${product.model}` : ''}. Please share the latest price, availability and warranty details.`;
   const waUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(waMsg)}`;
+  const detailPath = `/products/${product.type}/${product.slug || product.id}`;
 
   return (
     <motion.article
@@ -18,15 +19,15 @@ export default function ProductCard({ product, index = 0 }) {
       whileHover={{ y: -5 }}
       className="product-card group"
     >
-      <Link to={`/products/${product.type}/${product.id}`} className="product-card-visual" aria-label={`View ${product.name}`}>
+      <Link to={detailPath} className="product-card-visual" aria-label={`View ${product.name}`}>
         <ProductVisual product={product} />
         {product.warranty && <span className="product-warranty"><CheckCircle size={13} /> {product.warranty}</span>}
         <span className="product-visual-arrow"><ArrowUpRight size={17} /></span>
       </Link>
 
       <div className="product-card-content">
-        <div className="product-card-overline">{product.type?.replace('-', ' ')}</div>
-        <h3><Link to={`/products/${product.type}/${product.id}`}>{product.name}</Link></h3>
+        <div className="product-card-overline">{product.type?.replace(/-/g, ' ')}</div>
+        <h3><Link to={detailPath}>{product.name}</Link></h3>
         {product.model && <p className="product-model">Model: {product.model}</p>}
         {product.capacity && <span className="product-capacity">{product.capacity}</span>}
         {product.specs?.length > 0 && (

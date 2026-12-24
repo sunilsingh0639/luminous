@@ -1,17 +1,16 @@
 export const PRODUCT_IMAGES = {
   zelio1100: '/images/products/inverters/zelio-1100.webp',
+  zelio1700: '/images/products/inverters/zelio-1700.webp',
+  ecoWatt650: '/images/products/inverters/eco-watt-neo-650.webp',
+  optimus1250: '/images/products/inverters/optimus-1250.webp',
   nxg1150e: '/images/products/solar-inverters/nxg-1150e.webp',
+  nxg1850: '/images/products/solar-inverters/nxg-1850.webp',
   redCharge18000: '/images/products/batteries/red-charge-rc-18000.webp',
+  redCharge15000: '/images/products/batteries/red-charge-rc-15000.webp',
+  inverlastIl18048: '/images/products/batteries/inverlast-il-18048.webp',
+  powerChargePC18042: '/images/products/batteries/power-charge-pc-18042.webp',
   solarBatteryLptt12150l: '/images/products/batteries/solar-battery-lptt-12150l.webp',
   solarPanel615: '/images/products/solar-panels/lum-615tg132.webp',
+  solarPanel335: '/images/products/solar-panels/lum-335-poly.webp',
   solarRooftops: '/images/gallery/luminous-solar-solutions.webp',
-};
-
-export const IMAGE_SOURCES = {
-  zelio1100: 'https://www.luminousindia.com/home-inverters/zelio-1100',
-  nxg1150e: 'https://www.luminousindia.com/solar-inverters/solar-inverter-nxg-1150e',
-  redCharge18000: 'https://www.luminousindia.com/batteries/red-charge-rc-18000',
-  solarBatteryLptt12150l: 'https://www.luminousindia.com/solar-batteries/solar-battery-lptt-12150l',
-  solarPanel615: 'https://www.luminousindia.com/solar-panels/solar-panel-lum-615tg132-bi-gl-non-dcr',
-  solarRooftops: 'https://www.luminousindia.com/',
 };

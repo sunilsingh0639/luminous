@@ -25,10 +25,10 @@ function AboutPreview() {
         <motion.div className="about-preview-copy" initial={{ opacity: 0, x: -18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
           <span className="eyebrow">Powering everyday life</span>
           <h2 className="section-title">Your local partner for <span className="gradient-text">Luminous power solutions.</span></h2>
-          <p>At {BUSINESS.name}, we help homes and businesses explore inverter, battery and solar products, with sales and service support from one team.</p>
+          <p>At {BUSINESS.name}, we help homes and businesses in Jaipur explore inverter, battery, UPS, solar and water purifier products, with sales and service support from one team.</p>
           <ul className="about-check-list">
             <li><Check size={16} /> Product guidance for your requirements</li>
-            <li><Check size={16} /> Inverter, battery and solar options</li>
+            <li><Check size={16} /> Inverter, battery, UPS and solar options</li>
             <li><Check size={16} /> Service and installation enquiries</li>
           </ul>
           <Link to="/about" className="text-link">Get to know us <ArrowRight size={16} /></Link>
@@ -94,7 +94,7 @@ function ContactCallout() {
         <div><span className="eyebrow">Let’s find your solution</span><h2>Need help choosing a system?</h2><p>Tell us what you need and we’ll help you take the next step.</p></div>
         <div className="contact-callout-actions">
           <Link to="/contact" className="button button-white">Request a Quote <ArrowUpRight size={16} /></Link>
-          <a href={`tel:${BUSINESS.phone}`} className="callout-phone"><Phone size={16} /> {BUSINESS.phone}</a>
+          <a href={`tel:${BUSINESS.phonePlain}`} className="callout-phone"><Phone size={16} /> {BUSINESS.phone}</a>
         </div>
       </div>
     </section>

@@ -65,8 +65,15 @@ function AppContent() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/products" element={<ProductsPage />} />
-          <Route path="/products/:category" element={<ProductsPage />} />
-          <Route path="/products/:type/:id" element={<ProductDetailPage />} />
+          <Route path="/products/inverters" element={<ProductsPage />} />
+          <Route path="/products/batteries" element={<ProductsPage />} />
+          <Route path="/products/ups" element={<ProductsPage />} />
+          <Route path="/products/solar-inverters" element={<ProductsPage />} />
+          <Route path="/products/solar-panels" element={<ProductsPage />} />
+          <Route path="/products/combos" element={<ProductsPage />} />
+          <Route path="/products/cvt" element={<ProductsPage />} />
+          <Route path="/products/water-purifiers" element={<ProductsPage />} />
+          <Route path="/products/:category/:productSlug" element={<ProductDetailPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/contact" element={<ContactPage />} />

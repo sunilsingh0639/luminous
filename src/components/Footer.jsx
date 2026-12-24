@@ -1,23 +1,16 @@
 import { Link } from 'react-router-dom';
-import { Zap, Phone, Mail, MapPin, Clock, Share2 } from 'lucide-react';
+import { Zap, Phone, MapPin } from 'lucide-react';
 import { BUSINESS, CATEGORIES } from '../config/business';
-
-const SOCIAL_LINKS = [
-  { label: 'Facebook', url: BUSINESS.social.facebook, icon: Share2 },
-  { label: 'Instagram', url: BUSINESS.social.instagram, icon: Share2 },
-  { label: 'YouTube', url: BUSINESS.social.youtube, icon: Share2 },
-].filter(({ url }) => new URL(url).pathname !== '/');
 
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer style={{ background: 'linear-gradient(135deg, #102343 0%, #0a1628 100%)' }} className="text-white relative overflow-hidden">
-      {/* Animated background pattern */}
-      <div className="absolute inset-0 opacity-5">
+      <div className="absolute inset-0 opacity-5" aria-hidden="true">
         <svg width="100%" height="100%">
           <defs>
             <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="1"/>
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="1" />
             </pattern>
           </defs>
           <rect width="100%" height="100%" fill="url(#grid)" />
@@ -33,19 +26,12 @@ export default function Footer() {
                 <Zap className="w-6 h-6 text-white" />
               </div>
               <div>
-                <span className="font-bold text-lg block">LUMINOUS</span>
-                <span className="text-xs text-[#80BC41]">Power Solutions</span>
+                <span className="font-bold text-base block leading-tight">MANJU ENTERPRISES</span>
+                <span className="text-xs text-[#80BC41]">Inverter · Battery · Solar</span>
               </div>
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed mb-4">{BUSINESS.tagline}. Providing reliable power backup and solar energy solutions.</p>
-            <div className="flex gap-3">
-              {SOCIAL_LINKS.map(({ label, url, icon: Icon }) => (
-                <a key={label} href={url} target="_blank" rel="noopener noreferrer" aria-label={label}
-                  className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-[#17479E] transition-colors">
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
-            </div>
+            <p className="text-gray-400 text-sm leading-relaxed mb-4">{BUSINESS.tagline}. Serving Jaipur and surrounding areas.</p>
+            <p className="text-gray-500 text-xs">GSTIN: {BUSINESS.gstin}</p>
           </div>
 
           {/* Quick Links */}
@@ -84,23 +70,14 @@ export default function Footer() {
                 <MapPin className="w-4 h-4 text-[#80BC41] shrink-0 mt-0.5" />
                 <span>{BUSINESS.address}</span>
               </li>
-              <li>
-                <a href={`tel:${BUSINESS.phone}`} className="flex gap-2 text-sm text-gray-400 hover:text-white transition-colors">
-                  <Phone className="w-4 h-4 text-[#80BC41] shrink-0" /> {BUSINESS.phone}
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${BUSINESS.email}`} className="flex gap-2 text-sm text-gray-400 hover:text-white transition-colors">
-                  <Mail className="w-4 h-4 text-[#80BC41] shrink-0" /> {BUSINESS.email}
-                </a>
-              </li>
-              <li className="flex gap-2 text-sm text-gray-400">
-                <Clock className="w-4 h-4 text-[#80BC41] shrink-0 mt-0.5" />
-                <div>
-                  <div>{BUSINESS.hours.weekdays}</div>
-                  <div>{BUSINESS.hours.sunday}</div>
-                </div>
-              </li>
+              {BUSINESS.contacts.map((c) => (
+                <li key={c.phonePlain}>
+                  <a href={`tel:${c.phonePlain}`} className="flex gap-2 text-sm text-gray-400 hover:text-white transition-colors">
+                    <Phone className="w-4 h-4 text-[#80BC41] shrink-0" />
+                    <span>{c.name}: {c.phone}</span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

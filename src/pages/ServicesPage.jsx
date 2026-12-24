@@ -108,7 +108,7 @@ export default function ServicesPage() {
                   <select name="productType" value={form.productType} onChange={handleChange}
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#17479E] bg-[#F4F7FA]">
                     <option value="">Select product</option>
-                    {['Inverter', 'Battery', 'Solar Inverter', 'Solar Panel', 'Combo'].map(p => <option key={p} value={p}>{p}</option>)}
+                    {['Inverter', 'Battery', 'UPS', 'Solar Inverter', 'Solar Panel', 'CVT', 'Water Purifier', 'Combo'].map(p => <option key={p} value={p}>{p}</option>)}
                   </select>
                 </div>
               </div>

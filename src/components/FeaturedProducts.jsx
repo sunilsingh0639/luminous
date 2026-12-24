@@ -11,6 +11,9 @@ const ALL_PRODUCTS = [
   ...PRODUCTS.solarInverters,
   ...PRODUCTS.solarBatteries,
   ...PRODUCTS.solarPanels,
+  ...PRODUCTS.ups,
+  ...PRODUCTS.cvt,
+  ...PRODUCTS.waterPurifiers,
 ];
 
 const CATEGORY_PRODUCTS = {
@@ -19,15 +22,19 @@ const CATEGORY_PRODUCTS = {
   'solar-inverters': PRODUCTS.solarInverters,
   'solar-batteries': PRODUCTS.solarBatteries,
   'solar-panels': PRODUCTS.solarPanels,
+  ups: PRODUCTS.ups,
+  cvt: PRODUCTS.cvt,
+  'water-purifiers': PRODUCTS.waterPurifiers,
 };
 
 export default function FeaturedProducts() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [search, setSearch] = useState('');
+
   const filteredProducts = useMemo(() => {
-    const source = activeCategory === 'all' ? ALL_PRODUCTS : CATEGORY_PRODUCTS[activeCategory] || [];
+    const source = activeCategory === 'all' ? ALL_PRODUCTS : (CATEGORY_PRODUCTS[activeCategory] || []);
     const query = search.trim().toLowerCase();
-    return query ? source.filter((product) => `${product.name} ${product.model || ''}`.toLowerCase().includes(query)) : source;
+    return query ? source.filter((p) => `${p.name} ${p.model || ''}`.toLowerCase().includes(query)) : source;
   }, [activeCategory, search]);
 
   return (
@@ -37,20 +44,20 @@ export default function FeaturedProducts() {
           <div>
             <span className="eyebrow">Selected products</span>
             <h2 className="section-title">Power that fits <span className="gradient-text">your plans</span></h2>
-            <p className="section-description">Browse selected Luminous products. Ask us to confirm current availability and pricing.</p>
+            <p className="section-description">Browse our product range. Ask us to confirm current availability and pricing.</p>
           </div>
           <label className="product-search">
             <Search size={17} aria-hidden="true" />
             <span className="sr-only">Search featured products</span>
-            <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search products" />
+            <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search products" />
           </label>
         </motion.div>
 
         <div className="product-filter-row" aria-label="Filter products by category">
           <button type="button" className={`filter-chip ${activeCategory === 'all' ? 'selected' : ''}`} onClick={() => setActiveCategory('all')}>All products</button>
-          {CATEGORIES.filter((category) => category.id !== 'combos').map((category) => (
-            <button type="button" key={category.id} className={`filter-chip ${activeCategory === category.id ? 'selected' : ''}`} onClick={() => setActiveCategory(category.id)}>
-              {category.label.replace('Luminous ', '')}
+          {CATEGORIES.filter((c) => c.id !== 'combos').map((cat) => (
+            <button type="button" key={cat.id} className={`filter-chip ${activeCategory === cat.id ? 'selected' : ''}`} onClick={() => setActiveCategory(cat.id)}>
+              {cat.label}
             </button>
           ))}
         </div>
@@ -62,7 +69,7 @@ export default function FeaturedProducts() {
             </AnimatePresence>
           </motion.div>
         ) : (
-          <div className="empty-products">No products match “{search}”. Try a different search.</div>
+          <div className="empty-products">No products match "{search}". Try a different search.</div>
         )}
 
         <div className="section-bottom-action">

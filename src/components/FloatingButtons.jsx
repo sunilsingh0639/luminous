@@ -1,5 +1,6 @@
-import { motion } from 'framer-motion';
-import { Phone } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Phone, X } from 'lucide-react';
 import { BUSINESS } from '../config/business';
 
 function WhatsAppIcon() {
@@ -11,36 +12,81 @@ function WhatsAppIcon() {
 }
 
 export default function FloatingButtons() {
+  const [callOpen, setCallOpen] = useState(false);
   const waUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(BUSINESS.whatsappMessage)}`;
 
   return (
-    <div className="fixed bottom-6 left-0 right-0 z-40 flex justify-between px-4 pointer-events-none floating-contact">
-      <motion.a
-        href={`tel:${BUSINESS.phone}`}
-        className="pointer-events-auto floating-contact-button floating-call"
-        aria-label={`Call ${BUSINESS.phone}`}
-        title="Call Us"
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.94 }}
-        animate={{ rotate: [0, -7, 7, -7, 7, 0] }}
-        transition={{ repeat: Infinity, repeatDelay: 4, duration: 0.55 }}
-      >
-        <Phone size={21} />
-        <span className="floating-tooltip">Call Us</span>
-      </motion.a>
-      <motion.a
-        href={waUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="pointer-events-auto floating-contact-button floating-whatsapp"
-        aria-label="Chat with us on WhatsApp"
-        title="Chat on WhatsApp"
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.94 }}
-      >
-        <WhatsAppIcon />
-        <span className="floating-tooltip">Chat on WhatsApp</span>
-      </motion.a>
-    </div>
+    <>
+      {/* Call popup */}
+      <AnimatePresence>
+        {callOpen && (
+          <motion.div
+            className="fixed bottom-24 left-4 z-50 bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 w-64"
+            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.95 }}
+            transition={{ duration: 0.2 }}
+          >
+            <div className="flex items-center justify-between mb-3">
+              <span className="font-bold text-[#102343] text-sm">Call Us</span>
+              <button onClick={() => setCallOpen(false)} className="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors" aria-label="Close">
+                <X size={14} />
+              </button>
+            </div>
+            <div className="space-y-2">
+              {BUSINESS.contacts.map((c) => (
+                <a
+                  key={c.phonePlain}
+                  href={`tel:${c.phonePlain}`}
+                  onClick={() => setCallOpen(false)}
+                  className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-blue-50 transition-colors group"
+                >
+                  <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg, #17479E, #006B43)' }}>
+                    <Phone size={14} className="text-white" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-[#102343] group-hover:text-[#17479E]">{c.name}</p>
+                    <p className="text-xs text-gray-500">{c.phone}</p>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div className="fixed bottom-6 left-0 right-0 z-40 flex justify-between px-4 pointer-events-none floating-contact">
+        {/* Call button */}
+        <motion.button
+          type="button"
+          onClick={() => setCallOpen((o) => !o)}
+          className="pointer-events-auto floating-contact-button floating-call"
+          aria-label="Call Us"
+          title="Call Us"
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.94 }}
+          animate={{ rotate: [0, -7, 7, -7, 7, 0] }}
+          transition={{ repeat: Infinity, repeatDelay: 4, duration: 0.55 }}
+        >
+          <Phone size={21} />
+          <span className="floating-tooltip">Call Us</span>
+        </motion.button>
+
+        {/* WhatsApp button */}
+        <motion.a
+          href={waUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pointer-events-auto floating-contact-button floating-whatsapp"
+          aria-label="Chat with us on WhatsApp"
+          title="Chat on WhatsApp"
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.94 }}
+        >
+          <WhatsAppIcon />
+          <span className="floating-tooltip">WhatsApp</span>
+        </motion.a>
+      </div>
+    </>
   );
 }

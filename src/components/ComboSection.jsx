@@ -15,7 +15,7 @@ export default function ComboSection() {
 
         <div className="combo-grid">
           {PRODUCTS.combos.map((combo, index) => {
-            const message = `Hello, I am interested in a ${combo.name.toLowerCase()}. Please help me choose a compatible system for my requirements.`;
+            const message = `Hello Manju Enterprises, I am interested in a ${combo.name}. Please help me choose a compatible system for my requirements.`;
             const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(message)}`;
             return (
               <motion.article
@@ -44,7 +44,7 @@ export default function ComboSection() {
                   <p>{combo.description}</p>
                   <div className="combo-card-actions">
                     <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="button button-green"><MessageCircle size={16} /> Enquire Now</a>
-                    <Link to={`/products/combo/${combo.id}`} className="combo-detail-link">View details <ArrowRight size={15} /></Link>
+                    <Link to={`/products/combos/${combo.slug || combo.id}`} className="combo-detail-link">View details <ArrowRight size={15} /></Link>
                   </div>
                 </div>
               </motion.article>

@@ -68,7 +68,7 @@ export default function Hero() {
             <span className="hero-highlight">Unlimited Possibilities.</span>
           </motion.h1>
           <motion.p className="hero-description" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.18 }}>
-            Discover Luminous inverters, batteries and solar solutions, with sales and service support for your home and business.
+            Inverter, battery, UPS, solar and water purifier sales and service in Jaipur. Visit Manju Enterprises at C-Scheme.
           </motion.p>
           <motion.div className="hero-actions" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.26 }}>
             <Link to="/products" className="button button-primary">Explore Products <ArrowRight size={17} /></Link>
@@ -76,9 +76,9 @@ export default function Hero() {
           </motion.div>
 
           <motion.div className="hero-points" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.42 }}>
-            <span><Check size={15} /> Product guidance</span>
-            <span><Check size={15} /> Sales &amp; service</span>
-            <span><Check size={15} /> Solar solutions</span>
+            <span><Check size={15} /> Inverter &amp; Battery</span>
+            <span><Check size={15} /> UPS &amp; Solar</span>
+            <span><Check size={15} /> Jaipur, C-Scheme</span>
           </motion.div>
           <a className="hero-scroll-link" href="#product-categories"><ArrowDown size={15} /> Discover solutions</a>
         </div>

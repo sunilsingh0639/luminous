@@ -1,13 +1,23 @@
-# Luminous Power Solutions Website
+# Manju Enterprises — Inverter, Battery & Solar Power Solutions
 
-A premium, fully animated React website for a Luminous inverter, battery and solar sales & service business.
+A premium, fully animated React website for Manju Enterprises, Jaipur — inverter, battery, UPS, solar and water purifier sales and service.
+
+## Business Details
+
+**Manju Enterprises**
+C-98, Sanghi Upasana Tower, Subhash Marg, C-Scheme, Jaipur, Rajasthan – 302001
+GSTIN: 08ADEPL3719L1ZB
+
+Contacts:
+- Shankar Lal: +91 9690308953
+- Alternate: +91 7410886878
+- Vinod Sharma: +91 9351387274
 
 ## Tech Stack
 
 - React 19 + Vite 8
 - Tailwind CSS v4 (via @tailwindcss/vite)
 - Framer Motion (animations)
-- GSAP + ScrollTrigger (scroll animations, counters)
 - React Router DOM (routing)
 - React Helmet Async (SEO)
 - Lucide React (icons)
@@ -30,24 +40,10 @@ npm run preview
 
 ## Configuration
 
-All business details are in one file: `src/config/business.js`
+All business details are in: `src/config/business.js`
+All product data is in: `src/config/business.js` under `PRODUCTS`
 
-Update the following before going live:
-
-```js
-export const BUSINESS = {
-  name: 'Your Business Name',
-  phone: '+91-XXXXXXXXXX',
-  whatsapp: '91XXXXXXXXXX',   // No + or spaces
-  email: 'your@email.com',
-  address: 'Your full address',
-  mapUrl: 'https://maps.google.com/?q=...',
-  mapEmbed: 'https://www.google.com/maps/embed?pb=...',
-  // ...
-};
-```
-
-## Pages
+## Pages & Routes
 
 | Route | Page |
 |-------|------|
@@ -56,47 +52,36 @@ export const BUSINESS = {
 | `/products` | All Products |
 | `/products/inverters` | Inverters |
 | `/products/batteries` | Batteries |
+| `/products/ups` | UPS Systems |
 | `/products/solar-inverters` | Solar Inverters |
-| `/products/solar-batteries` | Solar Batteries |
-| `/products/combos` | Combos |
 | `/products/solar-panels` | Solar Panels |
-| `/products/:type/:id` | Product Detail |
+| `/products/combos` | Inverter Battery Combos |
+| `/products/cvt` | CVT |
+| `/products/water-purifiers` | RO & UV Water Purifiers |
+| `/products/:category/:productSlug` | Product Detail |
 | `/services` | Services + Booking |
 | `/gallery` | Gallery |
 | `/contact` | Contact |
 
-## Features
+## Product Images
 
-- Animated preloader
-- Sticky header with scroll effect
-- Mobile hamburger menu
-- Hero with floating product images + particles
-- Product category cards
-- Featured products grid
-- Combo packages section
-- Services section + WhatsApp booking form
-- Why Choose Us with animated counters
-- Gallery with lightbox
-- Contact page with map + WhatsApp form
-- Floating Call + WhatsApp buttons
-- SEO meta tags, robots.txt, sitemap.xml
-- Fully mobile responsive (320px–1920px)
-- Reduced motion accessibility support
+Place product images in:
+- `public/images/products/inverters/`
+- `public/images/products/batteries/`
+- `public/images/products/solar-inverters/`
+- `public/images/products/solar-panels/`
+- `public/images/products/combos/`
+- `public/images/products/ups/`
+- `public/images/products/cvt/`
+- `public/images/products/water-purifiers/`
 
-## SEO Setup
-
-1. Update `public/sitemap.xml` with your actual domain
-2. Update `public/robots.txt` with your sitemap URL
-3. Update structured data in `index.html`
+SVG placeholder images are included for all products. Replace with actual WebP product images.
 
 ## Deployment
-
-Works on Vercel, Netlify, or any static host:
 
 ```bash
 npm run build
 # Deploy the dist/ folder
 ```
 
-For Vercel/Netlify SPA routing, add a redirect rule:
-- All routes → `/index.html`
+For Vercel/Netlify SPA routing, redirect all routes to `/index.html`.
