@@ -1,0 +1,132 @@
+import { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
+import { motion } from 'framer-motion';
+import { BUSINESS, SERVICES } from '../config/business';
+import { MessageCircle, CheckCircle, Loader2 } from 'lucide-react';
+import { Zap, Battery, Settings, RefreshCw, Wrench, Sun, Shield, Home } from 'lucide-react';
+
+const ICONS = { Zap, Battery, Settings, RefreshCw, Wrench, Sun, Shield, Home };
+
+export default function ServicesPage() {
+  const [form, setForm] = useState({ name: '', mobile: '', email: '', serviceType: '', productType: '', address: '', date: '', problem: '' });
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleChange = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }));
+
+  const handleWhatsApp = (e) => {
+    e.preventDefault();
+    if (!form.name || !form.mobile || !form.serviceType) return alert('Please fill required fields.');
+    setSubmitting(true);
+    const msg = `*Service Booking Request*\n\nName: ${form.name}\nMobile: ${form.mobile}\nEmail: ${form.email || 'N/A'}\nService: ${form.serviceType}\nProduct: ${form.productType || 'N/A'}\nAddress: ${form.address}\nDate: ${form.date || 'Flexible'}\nProblem: ${form.problem || 'N/A'}`;
+    setTimeout(() => {
+      window.open(`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+      setSubmitting(false);
+    }, 800);
+  };
+
+  return (
+    <>
+      <Helmet>
+        <title>Services | {BUSINESS.name}</title>
+        <meta name="description" content="Professional inverter installation, battery replacement, repair and solar services." />
+      </Helmet>
+
+      <div className="pt-20">
+        <div style={{ background: 'linear-gradient(135deg, #102343, #17479E)' }} className="py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-extrabold text-white mb-4">Our Services</motion.h1>
+            <p className="text-white/70 text-lg">Professional installation, repair and maintenance by certified technicians.</p>
+          </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          {/* Services grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
+            {SERVICES.map((svc, i) => {
+              const Icon = ICONS[svc.icon] || Zap;
+              return (
+                <motion.div key={svc.id} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
+                  whileHover={{ y: -6 }} className="bg-white rounded-2xl p-5 card-shadow group">
+                  <div className="w-12 h-12 rounded-xl mb-4 flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #17479E, #006B43)' }}>
+                    <Icon className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="font-bold text-[#102343] mb-2">{svc.title}</h3>
+                  <p className="text-gray-500 text-sm leading-relaxed">{svc.description}</p>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Booking Form */}
+          <div className="max-w-2xl mx-auto">
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-10">
+              <h2 className="text-3xl font-extrabold text-[#102343] mb-3">Book a Service</h2>
+              <p className="text-gray-500">Fill the form below and we'll contact you via WhatsApp to confirm your booking.</p>
+            </motion.div>
+
+            <motion.form initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              onSubmit={handleWhatsApp} className="bg-white rounded-2xl p-6 sm:p-8 card-shadow space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-[#102343] mb-1">Name *</label>
+                  <input name="name" value={form.name} onChange={handleChange} required placeholder="Your name"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#17479E] bg-[#F4F7FA]" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-[#102343] mb-1">Mobile *</label>
+                  <input name="mobile" value={form.mobile} onChange={handleChange} required type="tel" placeholder="+91 XXXXX XXXXX"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#17479E] bg-[#F4F7FA]" />
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-[#102343] mb-1">Email (Optional)</label>
+                <input name="email" value={form.email} onChange={handleChange} type="email" placeholder="your@email.com"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#17479E] bg-[#F4F7FA]" />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-[#102343] mb-1">Service Type *</label>
+                  <select name="serviceType" value={form.serviceType} onChange={handleChange} required
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#17479E] bg-[#F4F7FA]">
+                    <option value="">Select service</option>
+                    {SERVICES.map(s => <option key={s.id} value={s.title}>{s.title}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-[#102343] mb-1">Product Type</label>
+                  <select name="productType" value={form.productType} onChange={handleChange}
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#17479E] bg-[#F4F7FA]">
+                    <option value="">Select product</option>
+                    {['Inverter', 'Battery', 'Solar Inverter', 'Solar Panel', 'Combo'].map(p => <option key={p} value={p}>{p}</option>)}
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-[#102343] mb-1">Address</label>
+                <input name="address" value={form.address} onChange={handleChange} placeholder="Your address"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#17479E] bg-[#F4F7FA]" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-[#102343] mb-1">Preferred Date</label>
+                <input name="date" value={form.date} onChange={handleChange} type="date"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#17479E] bg-[#F4F7FA]" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-[#102343] mb-1">Problem Description</label>
+                <textarea name="problem" value={form.problem} onChange={handleChange} rows={3} placeholder="Describe the issue..."
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#17479E] bg-[#F4F7FA] resize-none" />
+              </div>
+              <button type="submit" disabled={submitting}
+                className="w-full flex items-center justify-center gap-2 py-4 rounded-xl font-semibold text-white transition-all hover:opacity-90 disabled:opacity-70"
+                style={{ background: 'linear-gradient(135deg, #25D366, #128C7E)' }}>
+                {submitting ? <Loader2 className="w-5 h-5 animate-spin" /> : <MessageCircle className="w-5 h-5" />}
+                {submitting ? 'Opening WhatsApp...' : 'Submit via WhatsApp'}
+              </button>
+              <p className="text-xs text-gray-400 text-center">This will open WhatsApp with your booking details pre-filled.</p>
+            </motion.form>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
